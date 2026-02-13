@@ -335,6 +335,13 @@ main.quiz-active {
   color: var(--accent-deep);
 }
 
+.no-screen-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-deep);
+}
+
 .btn-refresh {
   background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
   color: white;

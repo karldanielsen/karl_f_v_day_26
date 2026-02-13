@@ -3,6 +3,7 @@
   const introScreen = document.getElementById("intro-screen");
   const quizScreen = document.getElementById("quiz-screen");
   const failureScreen = document.getElementById("failure-screen");
+  const noScreen = document.getElementById("no-screen");
   const btnYes = document.getElementById("btn-yes");
   const btnOkay = document.getElementById("btn-okay");
   const quizContainer = document.getElementById("quiz-container");
@@ -46,7 +47,7 @@
   const main = document.querySelector("main");
 
   function showScreen(active) {
-    [askScreen, introScreen, quizScreen, failureScreen].forEach(function (el) {
+    [askScreen, introScreen, quizScreen, failureScreen, noScreen].forEach(function (el) {
       el.classList.remove("active");
       el.setAttribute("hidden", "");
     });
@@ -143,7 +144,9 @@
     renderQuestion();
   }
 
-  document.getElementById("btn-no").addEventListener("click", function () {});
+  document.getElementById("btn-no").addEventListener("click", function () {
+    showScreen(noScreen);
+  });
 
   btnYes.addEventListener("click", function () {
     showScreen(introScreen);
@@ -155,6 +158,10 @@
   });
 
   document.getElementById("btn-refresh").addEventListener("click", function () {
+    location.reload();
+  });
+
+  document.getElementById("btn-no-refresh").addEventListener("click", function () {
     location.reload();
   });
 })();
